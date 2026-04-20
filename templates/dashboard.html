@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Student Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <span class="navbar-brand">🎓 Student Management</span>
+    <div class="navbar-right">
+      <span class="welcome-text">Welcome, <strong>{{ current_user.username }}</strong></span>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Total Students</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-avg">0</span>
+        <span class="stat-label">Average Marks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-pass">0</span>
+        <span class="stat-label">Passing (≥50)</span>
+      </div>
+    </div>
+
+    <!-- Add Student -->
+    <div class="card">
+      <h2>➕ Add New Student</h2>
+      <form id="add-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Student ID <span class="req">*</span></label>
+            <input type="text" name="student_id" placeholder="e.g. STU001" required/>
+          </div>
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" name="name" placeholder="e.g. Jane Doe" required/>
+          </div>
+          <div class="form-group">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="e.g. jane@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Course <span class="req">*</span></label>
+            <input type="text" name="course" placeholder="e.g. Computer Science" required/>
+          </div>
+          <div class="form-group">
+            <label>Marks (0–100) <span class="req">*</span></label>
+            <input type="number" name="marks" min="0" max="100" step="0.1" placeholder="e.g. 85.5" required/>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Student</button>
+      </form>
+    </div>
+
+    <!-- Students Table -->
+    <div class="card">
+      <div class="table-header">
+        <h2>📋 All Students</h2>
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Search by name or ID…"/>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+        <p id="no-results" class="no-results hidden">No students found.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()"></div>
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ Edit Student</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form id="edit-form" novalidate>
+        <input type="hidden" name="pk"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Student ID <span class="req">*</span></label>
+            <input type="text" name="student_id" required/>
+          </div>
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" name="name" required/>
+          </div>
+          <div class="form-group">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" required/>
+          </div>
+          <div class="form-group">
+            <label>Course <span class="req">*</span></label>
+            <input type="text" name="course" required/>
+          </div>
+          <div class="form-group">
+            <label>Marks (0–100) <span class="req">*</span></label>
+            <input type="number" name="marks" min="0" max="100" step="0.1" required/>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
